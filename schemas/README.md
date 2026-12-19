@@ -1,5 +1,16 @@
 # Echo Schema Guide
 
+> **Status (2026-12-19)**：单用户定稿后，本目录是**原多用户设计的历史契约**，与实现的关系：
+>
+> | File | 状态 |
+> |------|------|
+> | `soul-profile.schema.json` | 部分实现——`~/.echo/profile.json` 已落地 declared/observed/κ/version，无 `user_id`（文件系统即身份），无 style_decision（M4） |
+> | `style-signal.schema.json` | 未实现（M4，且净增益≈0 即挂账） |
+> | `turn-log.schema.json` | **被取代**——实现为 `~/.echo/events.jsonl`（哈希链，唯一真源）+ `turns.jsonl`（投影） |
+> | `feedback-event.schema.json` | **被取代**——实现为事件类型 `feedback` / `outcome`（见 MoM 数据契约） |
+>
+> 实现层的契约以 echo 包内代码与 README 为准；本目录仅存档。
+
 This directory holds JSON Schema (draft 2020-12) contracts for every data structure Echo writes
 or reads. Implementations (proxy, encoder, storage) must validate against these schemas on the
 write path.

@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.env
+.glmkey
+*.egg-info/
+.DS_Store

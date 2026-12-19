@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "echo"
+version = "0.1.0"
+description = "单用户模型控制器：MoM 骨架 × AuraDraft 素材 × 用户态（OpenAI 兼容网关）"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+
+[project.scripts]
+echo = "echo.cli:main"
+
+[tool.setuptools]
+packages = ["echo"]
