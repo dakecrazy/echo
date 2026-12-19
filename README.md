@@ -99,3 +99,8 @@ are under design and to be implemented incrementally.
 ## License
 
 MIT
+
+## Documentation
+
+- [`docs/architecture.md`](docs/architecture.md) — problem statement, key decisions, data model, style signal contract, training cadence, failure modes, open questions.
+- [`docs/data-formats.md`](docs/data-formats.md) — JSON contracts for the soul profile, style signal, turn log, feedback events, and storage layout.
