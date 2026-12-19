@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/dakecrazy/echo/schemas/style-signal.schema.json",
+  "title": "Echo Style Signal",
+  "description": "Structured style signal produced by the encoder per request. Injected as system prompt prefix.",
+  "type": "object",
+  "required": ["depth", "formality", "technical", "tone", "length", "confidence"],
+  "additionalProperties": false,
+  "properties": {
+    "depth": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "How deep/rigorous the reply should be."
+    },
+    "formality": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "How formal/structured the reply should be."
+    },
+    "technical": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "How technically dense the reply should be."
+    },
+    "tone": {
+      "type": "string",
+      "enum": ["warm", "neutral", "direct", "playful", "serious"],
+      "description": "Reply tone."
+    },
+    "length": {
+      "type": "string",
+      "enum": ["short", "medium", "long"],
+      "description": "Reply length."
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Encoder self-confidence. Below 0.5 triggers fallback to default style."
+    }
+  }
+}

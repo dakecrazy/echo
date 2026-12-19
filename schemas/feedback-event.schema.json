@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/dakecrazy/echo/schemas/feedback-event.schema.json",
+  "title": "Echo Feedback Event",
+  "description": "Lightweight appended event. Append-only.",
+  "type": "object",
+  "required": ["user_id", "timestamp", "type", "kind", "source"],
+  "additionalProperties": false,
+  "properties": {
+    "user_id": { "type": "string", "minLength": 1 },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "type": {
+      "type": "string",
+      "enum": ["explicit", "implicit", "machine"],
+      "description": "Signal class."
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["helpful", "neutral", "not_helpful", "error_detected", "task_verified"]
+    },
+    "source": {
+      "type": "string",
+      "enum": ["user", "system", "proxy"]
+    },
+    "turn_id": {
+      "type": "string",
+      "description": "Reference to the turn log entry this feedback belongs to."
+    },
+    "value": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Optional numeric score (e.g. 0.9 = strongly helpful)."
+    }
+  }
+}

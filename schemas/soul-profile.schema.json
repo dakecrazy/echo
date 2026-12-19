@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/dakecrazy/echo/schemas/soul-profile.schema.json",
+  "title": "Echo Soul Profile",
+  "description": "Per-user persistent soul profile. Opaque user_id, versioned, with stable/flowing/memory layers.",
+  "type": "object",
+  "required": [
+    "user_id",
+    "version",
+    "created_at",
+    "updated_at",
+    "confidence",
+    "stable",
+    "flowing",
+    "memory"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Opaque identifier. Never raw chat identity."
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "stable": {
+      "type": "object",
+      "required": [
+        "personality",
+        "profession",
+        "depth"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "personality": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "profession": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "depth": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "flowing": {
+      "type": "object",
+      "required": [
+        "mood",
+        "current_topic",
+        "energy"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "mood": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "current_topic": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "energy": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "memory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "timestamp",
+          "question_summary",
+          "style_decision"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "question_summary": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "style_decision": {
+            "type": "object",
+            "required": [
+              "depth",
+              "formality",
+              "technical",
+              "tone",
+              "length",
+              "confidence"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "depth": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "formality": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "technical": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "tone": {
+                "type": "string",
+                "enum": [
+                  "warm",
+                  "neutral",
+                  "direct",
+                  "playful",
+                  "serious"
+                ]
+              },
+              "length": {
+                "type": "string",
+                "enum": [
+                  "short",
+                  "medium",
+                  "long"
+                ]
+              },
+              "confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          },
+          "feedback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "good",
+              "neutral",
+              "bad",
+              "unknown",
+              null
+            ]
+          },
+          "machine_score": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    }
+  }
+}

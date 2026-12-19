@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/dakecrazy/echo/schemas/turn-log.schema.json",
+  "title": "Echo Turn Log Entry (one per line, JSONL)",
+  "description": "One JSON object per line. Append-only. Never rewrite existing lines. Question/answer text is never stored — only a summary.",
+  "type": "object",
+  "required": [
+    "user_id",
+    "profile_version",
+    "question_summary",
+    "style_signal",
+    "timestamp"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Opaque identifier. Never raw chat identity."
+    },
+    "profile_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "question_summary": {
+      "type": "string",
+      "maxLength": 300,
+      "description": "Short summary of the question. Never the raw question text."
+    },
+    "question_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "Optional SHA-256 of the raw question (hex)."
+    },
+    "style_signal": {
+      "type": "object",
+      "required": [
+        "depth",
+        "formality",
+        "technical",
+        "tone",
+        "length",
+        "confidence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "depth": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "formality": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "technical": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "tone": {
+          "type": "string",
+          "enum": [
+            "warm",
+            "neutral",
+            "direct",
+            "playful",
+            "serious"
+          ]
+        },
+        "length": {
+          "type": "string",
+          "enum": [
+            "short",
+            "medium",
+            "long"
+          ]
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "injected_prompt_prefix": {
+      "type": "string",
+      "maxLength": 500,
+      "description": "Exact text injected upstream."
+    },
+    "feedback": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "good",
+        "neutral",
+        "bad",
+        "unknown",
+        null
+      ]
+    },
+    "machine_score": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "latency_ms": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}
