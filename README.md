@@ -69,9 +69,9 @@ RETRIEVE（0 token 直答）/ 空终稿 → 合成完整最小 SSE
 
 `~/.echo/`：`profile.json`（soul profile：声明先验+κ、统计后验，版本化）· `events.jsonl`（真源，哈希链）· `turns.jsonl`（投影）· `echo.db`（KB/会话/预测器）· `.env`（上游 key，gitignore）。
 
-## 给另一台机器（OpenClaw/WSL）用
+## 在别的电脑上用（OpenClaw 等）
 
-见 [docs/deploy-openclaw.md](docs/deploy-openclaw.md)：Mac 跑 echo（`--host 0.0.0.0` + `ECHO_API_KEY`），OpenClaw 把自定义 provider 指过来；Hermes 同理。
+每台机器**各自的实例**：那台机器自己 `git clone` → `echo init` → 配上游 → `echo serve`，OpenClaw 把 provider 指到 `http://127.0.0.1:8765/v1`。机器之间零依赖、数据互不相通。详见 [docs/deploy-openclaw.md](docs/deploy-openclaw.md)。
 
 ## 亲戚项目
 
